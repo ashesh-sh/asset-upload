@@ -28,6 +28,7 @@ switch (environment) {
 
 const token = localStorage.getItem("token");
 
+console.log(api, 'API')
 const instance = axios.create({
   baseURL: api,
   withCredentials: true,
