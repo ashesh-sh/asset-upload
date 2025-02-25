@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 
 const platform = localStorage.getItem("env");
 if (!platform) {
-  localStorage.setItem("env", "hr-dev");
+  localStorage.setItem("env", "hrDev");
   window.location.reload();
 }
 
@@ -23,10 +23,10 @@ function ChooseProductModal({ open, platformCheckHandler }) {
                   type="radio"
                   id="hr-prod"
                   name="platform"
-                  value="hr-prod"
+                  value="hrProd"
                   className="hidden peer"
                   onChange={() => {
-                    localStorage.setItem("env", "hr-prod");
+                    localStorage.setItem("env", "hrProd");
                     window.location.reload();
                   }}
                   required
@@ -40,7 +40,7 @@ function ChooseProductModal({ open, platformCheckHandler }) {
                       Heist Room (PROD)
                     </div>
                   </div>
-                  {platform === "hr-prod" && (
+                  {platform === "hrProd" && (
                     <Icon icon="mdi:tick" className="text-2xl" />
                   )}
                 </label>
@@ -48,18 +48,18 @@ function ChooseProductModal({ open, platformCheckHandler }) {
               <li>
                 <input
                   type="radio"
-                  id="hr-dev"
+                  id="hrDev"
                   name="platform"
-                  value="hr-dev"
+                  value="hrDev"
                   className="hidden peer"
                   onChange={() => {
-                    localStorage.setItem("env", "hr-dev");
+                    localStorage.setItem("env", "hrDev");
                     window.location.reload();
                   }}
                   required
                 />
                 <label
-                  htmlFor="hr-dev"
+                  htmlFor="hrDev"
                   className="inline-flex items-center justify-between w-full p-5 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-white peer-checked:border-primary-600 peer-checked:text-primary-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-primary-800 dark:hover:bg-primary-700"
                 >
                   <div className="block">
@@ -67,7 +67,7 @@ function ChooseProductModal({ open, platformCheckHandler }) {
                       Heist Room (DEV)
                     </div>
                   </div>
-                  {platform === "s7-dev" && (
+                  {platform === "hrDev" && (
                     <Icon icon="mdi:tick" className="text-3xl" />
                   )}
                 </label>

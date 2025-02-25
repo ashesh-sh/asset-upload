@@ -48,10 +48,10 @@ function Login() {
   let plat = "";
   const environment = localStorage.getItem("env");
   switch (environment) {
-    case "hr-dev":
+    case "hrDev":
       plat = "Heist Room Dev";
       break;
-    case "hr-prod":
+    case "hrProd":
       plat = "Heist Room Production";
       break;
 

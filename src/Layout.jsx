@@ -76,11 +76,11 @@ function Layout({ children }) {
   let logo = "";
   const environment = localStorage.getItem("env");
   switch (environment) {
-    case "s7-dev":
-      plat = "Super7 Dev";
+    case "hrDev":
+      plat = "Heist Room Dev";
       logo = s7logo;
       break;
-    case "s7-prod":
+    case "hrProd":
       plat = "Super7 Production";
       logo = s7logo;
       break;

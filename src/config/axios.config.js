@@ -8,10 +8,10 @@ const ssProdUrl = import.meta.env.VITE_SS_PROD;
 let api = "";
 const environment = localStorage.getItem("env");
 switch (environment) {
-  case "hr-dev":
+  case "hrDev":
     api = hrDevUrl;
     break;
-  case "hr-prod":
+  case "hrProd":
     api = hrProdUrl;
     break;
   case "ss-dev":

@@ -12,8 +12,8 @@ function Navbar({ toggleDarkMode }) {
   let platform = "Super7 (Dev)";
   const environment = localStorage.getItem("env");
   switch (environment) {
-    case "s7-dev":
-      platform = "Super7 (Dev)";
+    case "hrDev":
+      platform = "Heist Room (Dev)";
       logo = s7logo;
       break;
     case "s7-prod":
