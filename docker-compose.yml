@@ -1,0 +1,17 @@
+version: "3.4"
+services:
+  asset-upload:
+    container_name: asset-upload
+    image: asset-upload
+    # env_file:
+    #   - .env
+    ports:
+      - "4173:4173"
+    entrypoint: /bin/sh
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4173"]
+      interval: 1m
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    command: -c "sleep 5 && npm run preview"

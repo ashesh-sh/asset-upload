@@ -1,0 +1,101 @@
+@import "./assets/web-fonts/stylesheet.css";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  transition: all 0.5s;
+  font-family: Kross Neue Grotesk;
+  font-size: 14px;
+}
+.btn {
+  @apply rounded-md px-2 py-1 cursor-pointer;
+}
+input {
+  background: transparent;
+}
+input[type="submit"],
+button[type="submit"] {
+  @apply bg-primary-600 text-white;
+}
+button:disabled {
+  @apply cursor-not-allowed;
+}
+.btn-primary {
+  @apply bg-cyan-600 text-white;
+}
+.btn-primary:hover {
+  @apply bg-cyan-500;
+}
+.btn-secondary {
+  @apply bg-green-700 text-white;
+}
+.btn-secondary:hover {
+  @apply bg-green-600;
+}
+.btn-tertiary {
+  @apply bg-red-500 text-white;
+}
+.btn-tertiary:hover {
+  @apply bg-red-600;
+}
+.notification {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  top: 0;
+  right: 0;
+}
+th {
+  @apply bg-primary-600 text-white;
+}
+th,
+td {
+  @apply p-2;
+}
+tr {
+  @apply border;
+}
+.user-table th,
+.user-table td,
+.user-table tr {
+  @apply border border-primary-800;
+}
+
+/* chat */
+.users::-webkit-scrollbar {
+  display: none;
+}
+.chats::-webkit-scrollbar {
+  display: none;
+}
+
+.message img {
+  @apply rounded-xl;
+}
+
+.pagination .rc-pagination-item-active {
+  @apply bg-cyan-600;
+}
+.pagination .rc-pagination-item-active a {
+  @apply !text-white;
+}
+
+/* transaction table */
+/* table.user-table tbody,
+table.user-table thead tr {
+  display: block;
+}
+table.user-table tbody {
+  height: 50vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+} */
+::-webkit-scrollbar {
+  @apply w-1 bg-slate-300;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-cyan-600 rounded shadow-md;
+}

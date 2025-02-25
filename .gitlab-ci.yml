@@ -1,0 +1,82 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "master" && $CI_COMMIT_BRANCH != "dev" && $CI_COMMIT_BRANCH != "qa" && $CI_COMMIT_BRANCH != "staging" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+variables:
+  DEV_SERVER_HOST: 35.154.60.122
+  DEV_SERVER_NAME: ubuntu
+  IMAGE_NAME: $CI_REGISTRY_IMAGE/$CI_COMMIT_BRANCH:latest
+stages:
+  - build
+  - deploy
+
+.build:
+  stage: build
+  script:
+    - echo "Building the image..."
+    - docker build -t $IMAGE_NAME .
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push $IMAGE_NAME
+  after_script:
+    - echo "Removing docker Image..."
+    - docker rmi $IMAGE_NAME
+build_dev:
+  extends: .build
+  variables:
+    IMAGE_TAG: $DEV_PRIVATE_KEY
+  before_script:
+    - echo "Creating .env file..."
+    - echo VITE_SWEEPSTAKE=$DEV_ENV > .env
+  only:
+    refs:
+      - dev
+build_prod:
+  extends: .build
+  variables:
+    IMAGE_TAG: $DEV_PRIVATE_KEY
+  before_script:
+    - echo "Creating .env file..."
+    - echo VITE_S7_DEV=$DEV_SUPER7 > .env
+    - echo VITE_S7_PROD=$PROD_SUPER7 >> .env
+    - echo VITE_SS_DEV=$DEV_SWEEP_STAKE >> .env
+    - echo VITE_SS_PROD=$PROD_SWEEP_STAKE >> .env
+    - cat .env
+  only:
+    refs:
+      - master
+
+.deploy:
+  variables:
+    SSH_KEY: ""
+    SERVER_HOST: ""
+    SERVER_NAME: ""
+    DEPLOY_PATH: ""
+  before_script:
+    - echo $SSH_KEY | sed -e "s/-----BEGIN RSA PRIVATE KEY-----/&\n/" -e "s/-----END RSA PRIVATE KEY-----/\n&/" -e "s/\S\{64\}/&\n/g"\ > deploy-key.pem
+    - chmod 400 deploy-key.pem
+  script:
+    - echo $DEPLOY_PATH
+    - ssh -o StrictHostKeyChecking=no -i deploy-key.pem ubuntu@$SERVER_HOST "
+      cd $DEPLOY_PATH &&
+      docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+      docker pull $IMAGE_NAME &&
+      docker tag $IMAGE_NAME assets-upload:latest &&
+      docker compose down &&
+      docker compose up -d && (timeout 90s docker logs --since 2m -f assets-upload; exit 0)
+      "
+
+
+deploy_prod:
+  extends: .deploy
+  stage: deploy
+  variables:
+    SSH_KEY: $PROD_PRIVATE_KEY
+    SERVER_HOST: $PROD_SERVER_HOST
+    SERVER_NAME: ubuntu
+    DEPLOY_ENV: prod
+    DEPLOY_PATH: /var/www/asset-upload
+  only:
+    refs:
+      - master
+  when: manual
