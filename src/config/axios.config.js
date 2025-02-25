@@ -1,18 +1,18 @@
 import axios from "axios";
 
-const s7DevUrl = import.meta.env.VITE_S7_DEV;
-const s7ProdUrl = import.meta.env.VITE_S7_PROD;
+const hrDevUrl = import.meta.env.VITE_HR_DEV;
+const hrProdUrl = import.meta.env.VITE_HR_PROD;
 const ssDevUrl = import.meta.env.VITE_SS_DEV;
 const ssProdUrl = import.meta.env.VITE_SS_PROD;
 
 let api = "";
 const environment = localStorage.getItem("env");
 switch (environment) {
-  case "s7-dev":
-    api = s7DevUrl;
+  case "hr-dev":
+    api = hrDevUrl;
     break;
-  case "s7-prod":
-    api = s7ProdUrl;
+  case "hr-prod":
+    api = hrProdUrl;
     break;
   case "ss-dev":
     api = ssDevUrl;
