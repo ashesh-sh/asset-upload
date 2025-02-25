@@ -22,10 +22,9 @@ switch (environment) {
     break;
 
   default:
-    api = s7DevUrl;
+    api = hrDevUrl;
     break;
 }
-// const api = "https://super..us/api/v1";
 
 const token = localStorage.getItem("token");
 
