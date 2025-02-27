@@ -2,7 +2,6 @@ import { toast } from "react-toastify";
 import axios from "../../config/axios.config";
 import { loginActions } from "./login-slice";
 import axiosInstance from "../../config/axios.config";
-
 export const getCaptcha = () => async (dispatch) => {
   try {
     const { data } = await axios.get(`/admin/auth/login-captcha`);

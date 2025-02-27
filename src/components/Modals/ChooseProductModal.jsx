@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 
 const platform = localStorage.getItem("env");
 if (!platform) {
-  localStorage.setItem("env", "hrDev");
+  localStorage.setItem("env", "s7-dev");
   window.location.reload();
 }
 
@@ -21,26 +21,26 @@ function ChooseProductModal({ open, platformCheckHandler }) {
               <li>
                 <input
                   type="radio"
-                  id="hr-prod"
+                  id="s7-prod"
                   name="platform"
-                  value="hrProd"
+                  value="s7-prod"
                   className="hidden peer"
                   onChange={() => {
-                    localStorage.setItem("env", "hrProd");
+                    localStorage.setItem("env", "s7-prod");
                     window.location.reload();
                   }}
                   required
                 />
                 <label
-                  htmlFor="hr-prod"
+                  htmlFor="s7-prod"
                   className="inline-flex items-center justify-between w-full p-5 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-white peer-checked:border-primary-600 peer-checked:text-primary-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-primary-800 dark:hover:bg-primary-700"
                 >
                   <div className="block">
                     <div className="w-full text-lg font-semibold">
-                      Heist Room (PROD)
+                      Super7 (PROD)
                     </div>
                   </div>
-                  {platform === "hrProd" && (
+                  {platform === "s7-prod" && (
                     <Icon icon="mdi:tick" className="text-2xl" />
                   )}
                 </label>
@@ -48,26 +48,26 @@ function ChooseProductModal({ open, platformCheckHandler }) {
               <li>
                 <input
                   type="radio"
-                  id="hrDev"
+                  id="s7-dev"
                   name="platform"
-                  value="hrDev"
+                  value="s7-dev"
                   className="hidden peer"
                   onChange={() => {
-                    localStorage.setItem("env", "hrDev");
+                    localStorage.setItem("env", "s7-dev");
                     window.location.reload();
                   }}
                   required
                 />
                 <label
-                  htmlFor="hrDev"
+                  htmlFor="s7-dev"
                   className="inline-flex items-center justify-between w-full p-5 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-white peer-checked:border-primary-600 peer-checked:text-primary-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-primary-800 dark:hover:bg-primary-700"
                 >
                   <div className="block">
                     <div className="w-full text-lg font-semibold">
-                      Heist Room (DEV)
+                      Super7 (DEV)
                     </div>
                   </div>
-                  {platform === "hrDev" && (
+                  {platform === "s7-dev" && (
                     <Icon icon="mdi:tick" className="text-3xl" />
                   )}
                 </label>
@@ -113,7 +113,7 @@ function ChooseProductModal({ open, platformCheckHandler }) {
                   required
                 />
                 <label
-                  htmlFor="ss-dev"
+                  htmlFor="ss-staging"
                   className="inline-flex items-center justify-between w-full p-5 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-white peer-checked:border-primary-600 peer-checked:text-primary-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-primary-800 dark:hover:bg-primary-700"
                 >
                   <div className="block">
@@ -121,7 +121,88 @@ function ChooseProductModal({ open, platformCheckHandler }) {
                       Sweepstake (DEV)
                     </div>
                   </div>
-                  {platform === "ss-dev" && (
+                  {platform === "ss-staging" && (
+                    <Icon icon="mdi:tick" className="text-2xl" />
+                  )}
+                </label>
+              </li>
+              <li>
+                <input
+                  type="radio"
+                  id="ss-staging"
+                  name="platform"
+                  value="ss-staging"
+                  className="hidden peer"
+                  onChange={() => {
+                    localStorage.setItem("env", "ss-staging");
+                    window.location.reload();
+                  }}
+                  required
+                />
+                <label
+                  htmlFor="ss-staging"
+                  className="inline-flex items-center justify-between w-full p-5 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-white peer-checked:border-primary-600 peer-checked:text-primary-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-primary-800 dark:hover:bg-primary-700"
+                >
+                  <div className="block">
+                    <div className="w-full text-lg font-semibold">
+                      Sweepstake (Staging)
+                    </div>
+                  </div>
+                  {platform === "ss-staging" && (
+                    <Icon icon="mdi:tick" className="text-2xl" />
+                  )}
+                </label>
+              </li>
+              <li>
+                <input
+                  type="radio"
+                  id="cw-dev"
+                  name="platform"
+                  value="cw-dev"
+                  className="hidden peer"
+                  onChange={() => {
+                    localStorage.setItem("env", "cw-dev");
+                    window.location.reload();
+                  }}
+                  required
+                />
+                <label
+                  htmlFor="cw-dev"
+                  className="inline-flex items-center justify-between w-full p-5 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-white peer-checked:border-primary-600 peer-checked:text-primary-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-primary-800 dark:hover:bg-primary-700"
+                >
+                  <div className="block">
+                    <div className="w-full text-lg font-semibold">
+                      Casino World (DEV)
+                    </div>
+                  </div>
+                  {platform === "cw-dev" && (
+                    <Icon icon="mdi:tick" className="text-2xl" />
+                  )}
+                </label>
+              </li>
+              <li>
+                <input
+                  type="radio"
+                  id="cw-prod"
+                  name="platform"
+                  value="cw-prod"
+                  className="hidden peer"
+                  onChange={() => {
+                    localStorage.setItem("env", "cw-prod");
+                    window.location.reload();
+                  }}
+                  required
+                />
+                <label
+                  htmlFor="cw-prod"
+                  className="inline-flex items-center justify-between w-full p-5 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-white peer-checked:border-primary-600 peer-checked:text-primary-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-primary-800 dark:hover:bg-primary-700"
+                >
+                  <div className="block">
+                    <div className="w-full text-lg font-semibold">
+                      Casino World (PROD)
+                    </div>
+                  </div>
+                  {platform === "cw-prod" && (
                     <Icon icon="mdi:tick" className="text-2xl" />
                   )}
                 </label>

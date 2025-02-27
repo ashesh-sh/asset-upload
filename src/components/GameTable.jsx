@@ -1,18 +1,28 @@
 import React from "react";
 import translateLang from "../config/locale";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Icon } from "@iconify/react";
 import UpdateGame from "./Modals/UpdateGameModal";
 import { useState } from "react";
 import { toast } from "react-toastify";
+import ToggleSwitch from "../utils/ToggleSwitch";
+import { toggleGameStatus } from "../store/games-list/games-list-action";
 
 function GameTable() {
-  const { gameList, isLoading, isHot } = useSelector((state) => state.gameList);
+  const { gameList, isLoading } = useSelector((state) => state.gameList);
   const [modal, setModal] = useState({
     updateGame: false,
     disableGame: false,
   });
-
+  const dispatch = useDispatch();
+  const toggleHandler = (id, status) => {
+    dispatch(
+      toggleGameStatus({
+        id,
+        status,
+      })
+    );
+  };
   const [selectedGame, setSelectedGame] = useState({});
   const toggleModalHandler = (key, value) => {
     // if (!selectedUser && key !== "createAdmin" && key !== "createUser") return;
@@ -41,6 +51,8 @@ function GameTable() {
                   <th>Game Name</th>
                   <th>Description</th>
                   <th>Slug</th>
+                  <th>Released Status</th>
+                  <th>Order</th>
                   <th>Status</th>
                   <th>Action</th>
                 </tr>
@@ -71,10 +83,15 @@ function GameTable() {
                         <td>
                           <div className="flex gap-2 items-center justify-center">
                             {game.name}
-                            {isHot && (
+                            {game.isHot && (
                               <span className="flex items-center text-white font-bold rounded bg-danger-500 text-xs p-1">
                                 <Icon icon="mdi:hot" />
                                 HOT
+                              </span>
+                            )}
+                            {game.newGame && (
+                              <span className="flex items-center text-white font-bold rounded text-3xl">
+                                <Icon icon="twemoji:new-button" />
                               </span>
                             )}
 
@@ -93,7 +110,19 @@ function GameTable() {
                         </td>
                         <td>{game.description}</td>
                         <td>{game.slug}</td>
-                        <td>{game.status ? "ACTIVE" : "INACTIVE"}</td>
+                        <td>{game.developmentStatus}</td>
+                        <td>{game.order}</td>
+                        <td>
+                          <div className="w-full flex items-center justify-center scale-[0.8] -z-1">
+                            <ToggleSwitch
+                              mode={game.status}
+                              changeBackground={true}
+                              toggle={() =>
+                                toggleHandler(game._id, !game.status)
+                              }
+                            />
+                          </div>
+                        </td>
                         <td>
                           <div className="flex items-center gap-2 justify-center">
                             <button
@@ -104,10 +133,6 @@ function GameTable() {
                               className="btn bg-primary-600 text-white"
                             >
                               Update
-                            </button>
-
-                            <button className="btn bg-danger-500 text-white">
-                              Disable
                             </button>
                           </div>
                         </td>

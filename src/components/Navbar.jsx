@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import s7logo from "../assets/images/s7-logo.png";
 import sslogo from "../assets/images/ss-logo.png";
+import cwlogo from "../assets/images/cw-logo.png";
 
 function Navbar({ toggleDarkMode }) {
   const { adminDetails } = useSelector((state) => state.admin);
@@ -12,8 +13,8 @@ function Navbar({ toggleDarkMode }) {
   let platform = "Super7 (Dev)";
   const environment = localStorage.getItem("env");
   switch (environment) {
-    case "hrDev":
-      platform = "Heist Room (Dev)";
+    case "s7-dev":
+      platform = "Super7 (Dev)";
       logo = s7logo;
       break;
     case "s7-prod":
@@ -24,9 +25,21 @@ function Navbar({ toggleDarkMode }) {
       platform = "Sweepstake (Dev)";
       logo = sslogo;
       break;
+    case "ss-staging":
+      platform = "Sweepstake (Dev)";
+      logo = sslogo;
+      break;
     case "ss-prod":
       platform = "Sweepstake (Prod)";
       logo = sslogo;
+      break;
+    case "cw-dev":
+      platform = "Casino World (Dev)";
+      logo = cwlogo;
+      break;
+    case "cw-prod":
+      platform = "Casino World (Prod)";
+      logo = cwlogo;
       break;
   }
   const languageChangeHandler = (e) => {
