@@ -5,10 +5,10 @@ import { useDispatch, useSelector } from "react-redux";
 import Navbar from "./components/Navbar";
 import axiosInstance from "./config/axios.config";
 import { Helmet } from "react-helmet";
-import s7logo from "./assets/images/s7-logo.png";
-import sslogo from "./assets/images/ss-logo.png";
+import hrLogo from "./assets/images/hr_logo.webp";
 import TerminalModal from "./components/Modals/TerminalModal";
 import { loginActions } from "./store/login/login-slice";
+
 function Layout({ children }) {
   const location = useLocation();
   const { id } = useParams();
@@ -54,7 +54,7 @@ function Layout({ children }) {
       return config;
     },
     (error) => {
-      if (error.response.status == 401) {
+      if (error.response.status === 401) {
         dispatch(loginActions.logOut());
         navigate("/login");
       }
@@ -69,7 +69,7 @@ function Layout({ children }) {
   const minimizeHandler = () => {
     setMinimized((isMinimized) => !isMinimized);
   };
-  if (location.pathname == "/login") {
+  if (location.pathname === "/login") {
     return children;
   }
   let plat = "";
@@ -78,23 +78,15 @@ function Layout({ children }) {
   switch (environment) {
     case "hrDev":
       plat = "Heist Room Dev";
-      logo = s7logo;
+      logo = hrLogo;
       break;
     case "hrProd":
-      plat = "Super7 Production";
-      logo = s7logo;
-      break;
-    case "ss-dev":
-      plat = "Sweepstake Dev";
-      logo = sslogo;
-      break;
-    case "ss-prod":
-      plat = "Sweepstake Production";
-      logo = sslogo;
+      plat = "HeistRoom Production";
+      logo = hrLogo;
       break;
 
     default:
-      plat = "Super 7 Dev";
+      plat = "Heist Room Dev";
       break;
   }
 
@@ -114,7 +106,7 @@ function Layout({ children }) {
           : headTag.classList.remove("dark")}
         <title>
           {plat}
-          {location.pathname == "/" ? "/dashboard" : location.pathname}
+          {location.pathname === "/" ? "/dashboard" : location.pathname}
         </title>
         <link rel="icon" href={logo} />
       </Helmet>

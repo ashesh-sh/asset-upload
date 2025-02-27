@@ -14,21 +14,14 @@ switch (environment) {
   case "hrProd":
     api = hrProdUrl;
     break;
-  case "ss-dev":
-    api = ssDevUrl;
-    break;
-  case "ss-prod":
-    api = ssProdUrl;
-    break;
 
   default:
-    api = hrDevUrl;
+    api = "";
     break;
 }
 
 const token = localStorage.getItem("token");
 
-console.log(api, 'API')
 const instance = axios.create({
   baseURL: api,
   withCredentials: true,

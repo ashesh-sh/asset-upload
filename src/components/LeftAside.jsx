@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import translateLang from "../config/locale";
 import { loginActions } from "../store/login/login-slice";
 import { adminActions } from "../store/admin/admin-slice";
+
 function LeftAside() {
   const location = useLocation();
   const dispatch = useDispatch();
@@ -19,14 +20,14 @@ function LeftAside() {
       path: "/",
       disabled: false,
     },
-    // {
-    //   icon: <Icon icon="mdi:users" className="text-2xl" />,
-    //   title: "Games",
-    //   path: "/games",
-    //   disabled: false,
-    // },
     {
-      icon: <Icon icon="mdi:users" className="text-2xl" />,
+      icon: <Icon icon="mdi:games" className="text-2xl" />,
+      title: "Games Management",
+      path: "/games-management",
+      disabled: false,
+    },
+    {
+      icon: <Icon icon="mdi:file" className="text-2xl" />,
       title: "Asset Upload",
       path: "/assets",
       disabled: false,
