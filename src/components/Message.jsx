@@ -143,16 +143,16 @@ function Message({ selectedChat, isHidden, setSelectedChat }) {
               <div
                 key={message.id + index}
                 className={`message snap-end max-w-md w-fit px-4 py-2 ${
-                  message.type == "received"
+                  message.type === "received"
                     ? "self-start bg-[#f4f5f9]"
                     : "self-end bg-cyan-600 text-white"
                 }  rounded-xl`}
               >
                 {message?.message !== "" && <p>{message?.message}</p>}
-                {message.imageURL && <img src={message.imageURL} />}
+                {message.imageURL && <img src={message.imageURL}  alt={}/>}
                 <span
                   className={`text-xs mt-2 ${
-                    message.type == "received" ? "float-left" : "float-right"
+                    message.type === "received" ? "float-left" : "float-right"
                   } flex gap-1 items-center`}
                 >
                   <Icon icon="mdi:tick-all" className="inline-flex" />

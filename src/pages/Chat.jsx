@@ -14,7 +14,7 @@ dayjs.extend(timezone);
 function Chat() {
   const [selectedChat, setSelectedChat] = useState({});
   const [isMobile, setIsMobile] = useState(
-    window.innerWidth > 768 ? false : true
+    window.innerWidth <= 768
   );
   const { chatList } = useSelector((state) => state.chat);
   const dispatch = useDispatch();
@@ -76,14 +76,14 @@ function Chat() {
                 key={chat.id}
                 onClick={() => selectChatHandler(chat)}
                 className={`${
-                  selectedChat.id == chat.id
+                  selectedChat.id === chat.id
                     ? "bg-cyan-600 shadow-xl text-white"
                     : "hover:bg-cyan-600 hover:shadow-xl group"
                 } card snap-start flex gap-4 rounded-xl p-2  items-center transition-all`}
               >
                 <div
                   className={`${
-                    selectedChat.id == chat.id
+                    selectedChat.id === chat.id
                       ? "bg-white text-cyan-600"
                       : " bg-cyan-600 text-white"
                   } user rounded-full group-hover:bg-white h-[60px] w-[90px] flex justify-center items-center text-2xl group-hover:text-cyan-600  font-black`}
@@ -104,7 +104,7 @@ function Chat() {
 
                 <div
                   className={`${
-                    selectedChat.id == chat.id
+                    selectedChat.id === chat.id
                       ? "text-white "
                       : "group-hover:text-white"
                   } info w-full`}

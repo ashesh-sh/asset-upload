@@ -5,7 +5,6 @@ import axiosInstance from "../../config/axios.config";
 export const getCaptcha = () => async (dispatch) => {
   try {
     const { data } = await axios.get(`/admin/auth/login-captcha`);
-    console.log(data);
     dispatch(loginActions.updateCaptcha(data.data.text));
   } catch (err) {
     const { data, status } = err.response;

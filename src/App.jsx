@@ -1,5 +1,5 @@
 import "./App.css";
-import Chat from "./pages/Chat";
+// import Chat from "./pages/Chat";
 import Settings from "./pages/Settings";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Reports from "./pages/Reports";
@@ -37,7 +37,7 @@ function App() {
               <Route path="/reports" Component={Reports} />
               <Route path="/game-version" Component={GameVersion} />
               <Route path="/settings" Component={Settings} />
-              <Route path="/chat" Component={Chat} />
+              {/*<Route path="/chat" Component={Chat} />*/}
               <Route path="/download-count" Component={DownloadCount} />
               <Route path="/server-logs" element={<ServerLogs />} />
             </Route>
