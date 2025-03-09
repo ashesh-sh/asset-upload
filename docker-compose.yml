@@ -4,7 +4,7 @@ services:
     container_name: asset-upload
     image: asset-upload
     # env_file:
-    #   - .env
+    #   - .env.example
     ports:
       - "4173:4173"
     entrypoint: /bin/sh

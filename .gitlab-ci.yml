@@ -23,10 +23,10 @@ stages:
 build_prod:
   extends: .build
   before_script:
-    - echo "Creating .env file..."
-    - echo VITE_HR_DEV=$DEV_HEIST_API > .env
-    - echo VITE_HR_PROD=$PROD_HEIST_API >> .env
-    - cat .env
+    - echo "Creating .env.example file..."
+    - echo VITE_HR_DEV=$DEV_HEIST_API > .env.example
+    - echo VITE_HR_PROD=$PROD_HEIST_API >> .env.example
+    - cat .env.example
   only:
     refs:
       - master

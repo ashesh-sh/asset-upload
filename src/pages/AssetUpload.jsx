@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import axios from "../config/axios.config";
 import { toast } from "react-toastify";
+
 function AssetUpload() {
   const [files, setFiles] = useState([]);
   const [platform, setPlatform] = useState();

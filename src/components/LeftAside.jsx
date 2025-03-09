@@ -33,9 +33,21 @@ function LeftAside() {
       disabled: false,
     },
     {
+      icon: <Icon icon="icons8:upload-2" className="text-2xl" />,
+      title: "APK Upload",
+      path: "/apk",
+      disabled: false,
+    },
+    {
       icon: <Icon icon="icon-park-outline:file-hash" className="text-2xl"/>,
       title: "Game Version",
       path: "/game-version",
+      disabled: false,
+    },
+    {
+      icon: <Icon icon="fa-solid:exclamation-triangle" className="text-2xl"/>,
+      title: "Server Logs",
+      path: "/server-logs",
       disabled: false,
     },
 

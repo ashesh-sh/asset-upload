@@ -12,6 +12,7 @@ function SearchBar({ selectedUser, searchText, setSearchText, searchHandler, pla
   });
   const { adminDetails } = useSelector((state) => state.admin);
   const location = useLocation();
+  const hideCreate = location.pathname === "/server-logs";
   placeHolder = placeHolder || "Game ID or Name";
   const toggleModalHandler = (key, value) => {
     // if (!selectedUser && key !== "createAdmin" && key !== "createUser") return;
@@ -24,7 +25,7 @@ function SearchBar({ selectedUser, searchText, setSearchText, searchHandler, pla
   };
   return (
     <>
-      {" "}
+      {' '}
       <div className="pb-3 h-fit ">
         <div className="border-2 rounded-md shadow-md p-5 ">
           {/* <h1>SearchBar</h1> */}
@@ -34,18 +35,18 @@ function SearchBar({ selectedUser, searchText, setSearchText, searchHandler, pla
                 <input
                   type="text"
                   value={searchText}
-                  onChange={(e) => setSearchText(e.target.value)}
+                  onChange={e => setSearchText(e.target.value)}
                   placeholder={placeHolder}
                   className="border-2 rounded px-2 py-1 dark:text-white"
                 />
                 <button type="submit" className="btn bg-primary-600 text-white">
-                  {translateLang("search")}
+                  {translateLang('search')}
                 </button>
               </div>
             </form>
             <div
-              className="btn bg-primary-600 text-white"
-              onClick={() => toggleModalHandler("createGame", true)}
+              className={`btn bg-primary-600 text-white ${hideCreate ? 'hidden' : ''}`}
+              onClick={() => toggleModalHandler('createGame', true)}
             >
               Create Game
             </div>

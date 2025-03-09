@@ -16,6 +16,7 @@ import AssetUpload from "./pages/AssetUpload";
 import GameList from "./pages/GameList";
 import GameVersion from "./pages/GameVersion.jsx";
 import ServerLogs from "./pages/ServerLog.jsx";
+import ApkFileUploader from "./pages/ApkUpload.jsx";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
               <Route path="/" element={<Admin />} />
               <Route path="/games-management" element={<GameList />} />
               <Route path="/assets" element={<AssetUpload />} />
+              <Route path="/apk" element={<ApkFileUploader />} />
               <Route path="/game-reports" element={<GameReports />} />
               <Route path="/player" element={<Player />} />
               <Route path="/transaction" Component={TransactionRecord} />
