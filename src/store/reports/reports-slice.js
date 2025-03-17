@@ -1,19 +1,19 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const reportsSlice = createSlice({
-  name: "reports",
+  name: 'reports',
   initialState: {
     reportDetails: [],
     isLoading: false,
     gameReports: [],
     reportsSummary: {
-      startDate: "",
-      endDate: "",
-      username: "",
-      level: "",
-      totalRecharged: "",
-      totalRedeemed: "",
-      totalIncome: "",
+      startDate: '',
+      endDate: '',
+      username: '',
+      level: '',
+      totalRecharged: '',
+      totalRedeemed: '',
+      totalIncome: '',
       holding: 0,
     },
   },

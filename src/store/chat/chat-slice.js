@@ -1,7 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const chatSlice = createSlice({
-  name: "chat",
+  name: 'chat',
   initialState: {
     chatList: [],
     messages: [],
@@ -15,7 +15,7 @@ const chatSlice = createSlice({
       state.chatList = action.payload;
     },
     sortChatList: (state, action) => {
-      const itemIndex = state.chatList.findIndex((el) => {
+      const itemIndex = state.chatList.findIndex(el => {
         return el.id === action.payload.id;
       });
       if (itemIndex > -1) {
@@ -27,7 +27,7 @@ const chatSlice = createSlice({
       }
     },
     readChatList: (state, action) => {
-      const itemIndex = state.chatList.findIndex((el) => {
+      const itemIndex = state.chatList.findIndex(el => {
         return el.id === action.payload.id;
       });
       state.chatList[itemIndex].isRead = true;

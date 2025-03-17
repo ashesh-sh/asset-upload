@@ -1,10 +1,10 @@
-import { Icon } from "@iconify/react";
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { Link, useLocation } from "react-router-dom";
-import translateLang from "../config/locale";
-import { loginActions } from "../store/login/login-slice";
-import { adminActions } from "../store/admin/admin-slice";
+import { Icon } from '@iconify/react';
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, useLocation } from 'react-router-dom';
+import translateLang from '../config/locale';
+import { loginActions } from '../store/login/login-slice';
+import { adminActions } from '../store/admin/admin-slice';
 
 function LeftAside() {
   const location = useLocation();
@@ -16,45 +16,45 @@ function LeftAside() {
   const links = [
     {
       icon: <Icon icon="mdi:users" className="text-2xl" />,
-      title: "Dashboard",
-      path: "/",
+      title: 'Dashboard',
+      path: '/',
       disabled: false,
     },
     {
       icon: <Icon icon="mdi:games" className="text-2xl" />,
-      title: "Games Management",
-      path: "/games-management",
+      title: 'Games Management',
+      path: '/games-management',
       disabled: false,
     },
     {
       icon: <Icon icon="mdi:file" className="text-2xl" />,
-      title: "Asset Upload",
-      path: "/assets",
+      title: 'Asset Upload',
+      path: '/assets',
       disabled: false,
     },
     {
       icon: <Icon icon="icons8:upload-2" className="text-2xl" />,
-      title: "APK Upload",
-      path: "/apk",
+      title: 'APK Upload',
+      path: '/apk',
       disabled: false,
     },
     {
-      icon: <Icon icon="icon-park-outline:file-hash" className="text-2xl"/>,
-      title: "Game Version",
-      path: "/game-version",
+      icon: <Icon icon="icon-park-outline:file-hash" className="text-2xl" />,
+      title: 'Game Version',
+      path: '/game-version',
       disabled: false,
     },
     {
-      icon: <Icon icon="fa-solid:exclamation-triangle" className="text-2xl"/>,
-      title: "Server Logs",
-      path: "/server-logs",
+      icon: <Icon icon="fa-solid:exclamation-triangle" className="text-2xl" />,
+      title: 'Server Logs',
+      path: '/server-logs',
       disabled: false,
     },
 
     {
       icon: <Icon icon="uil:setting" className="text-2xl" />,
-      title: translateLang("settings"),
-      path: "/settings",
+      title: translateLang('settings'),
+      path: '/settings',
       disabled: false,
     },
   ];
@@ -62,14 +62,13 @@ function LeftAside() {
     <aside className="flex flex-col divide-y min-w-fit shadow-md justify-between p-5 ml-2 my-5 border-2 rounded-md grow dark:bg-primary-900 dark:text-white">
       <div className="top">
         {links
-          .filter((link) => !link.disabled)
+          .filter(link => !link.disabled)
           .map((link, index) => {
             return (
               <Link key={index} to={link.path}>
                 <div
                   className={`${
-                    location.pathname == link.path &&
-                    "bg-primary-600 text-white"
+                    location.pathname == link.path && 'bg-primary-600 text-white'
                   } p-3 my-2  flex gap-2 items-center rounded-md cursor-pointer`}
                   key={index}
                 >
@@ -86,7 +85,7 @@ function LeftAside() {
         onClick={logOutHandler}
       >
         <Icon icon="majesticons:logout" className="text-2xl" />
-        <span className="text-md font-bold">{translateLang("logout")}</span>
+        <span className="text-md font-bold">{translateLang('logout')}</span>
       </div>
     </aside>
   );

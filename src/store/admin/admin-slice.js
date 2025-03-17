@@ -1,15 +1,15 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const adminSlice = createSlice({
-  name: "admin",
+  name: 'admin',
   initialState: {
-    adminDetails: JSON.parse(localStorage.getItem("admin-details")),
+    adminDetails: JSON.parse(localStorage.getItem('admin-details')),
     isLoading: false,
     saveLoading: false,
   },
   reducers: {
     updateAdminDetails: (state, action) => {
-      localStorage.setItem("admin-details", JSON.stringify(action.payload));
+      localStorage.setItem('admin-details', JSON.stringify(action.payload));
       state.adminDetails = action.payload;
       state.isLoading = false;
     },

@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import DatePicker from "react-datepicker";
+import React, { useState } from 'react';
+import DatePicker from 'react-datepicker';
 
-import "react-datepicker/dist/react-datepicker.css";
-import translateLang from "../config/locale";
+import 'react-datepicker/dist/react-datepicker.css';
+import translateLang from '../config/locale';
 
 function AssetFilterBar({
   startDate,

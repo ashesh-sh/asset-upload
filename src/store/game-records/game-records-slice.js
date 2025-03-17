@@ -1,7 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const gameRecordsSlice = createSlice({
-  name: "game-records",
+  name: 'game-records',
   initialState: {
     gameRecords: [],
     totalGameRecords: 0,

@@ -1,22 +1,22 @@
-import "./App.css";
+import './App.css';
 // import Chat from "./pages/Chat";
-import Settings from "./pages/Settings";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Reports from "./pages/Reports";
-import TransactionRecord from "./pages/TransactionRecord";
-import Layout from "./Layout";
-import Login from "./pages/Login";
-import ProtectedRoute from "./components/ProtectedRoute";
-import Admin from "./pages/Admin";
-import Player from "./pages/Player";
-import TransactionRecordPlayer from "./pages/TransactionRecordPlayer";
-import GameReports from "./pages/GameReports";
-import DownloadCount from "./pages/DownloadCount";
-import AssetUpload from "./pages/AssetUpload";
-import GameList from "./pages/GameList";
-import GameVersion from "./pages/GameVersion.jsx";
-import ServerLogs from "./pages/ServerLog.jsx";
-import ApkFileUploader from "./pages/ApkUpload.jsx";
+import Settings from './pages/Settings';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Reports from './pages/Reports';
+import TransactionRecord from './pages/TransactionRecord';
+import Layout from './Layout';
+import Login from './pages/Login';
+import ProtectedRoute from './components/ProtectedRoute';
+import Admin from './pages/Admin';
+import Player from './pages/Player';
+import TransactionRecordPlayer from './pages/TransactionRecordPlayer';
+import GameReports from './pages/GameReports';
+import DownloadCount from './pages/DownloadCount';
+import AssetUpload from './pages/AssetUpload';
+import GameList from './pages/GameList';
+import GameVersion from './pages/GameVersion.jsx';
+import ServerLogs from './pages/ServerLog.jsx';
+import ApkFileUploader from './pages/ApkUpload.jsx';
 
 function App() {
   return (
@@ -32,10 +32,7 @@ function App() {
               <Route path="/game-reports" element={<GameReports />} />
               <Route path="/player" element={<Player />} />
               <Route path="/transaction" Component={TransactionRecord} />
-              <Route
-                path="/transaction-player"
-                Component={TransactionRecordPlayer}
-              />
+              <Route path="/transaction-player" Component={TransactionRecordPlayer} />
               <Route path="/reports" Component={Reports} />
               <Route path="/game-version" Component={GameVersion} />
               <Route path="/settings" Component={Settings} />

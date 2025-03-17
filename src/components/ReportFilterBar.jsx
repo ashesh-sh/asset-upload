@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import DatePicker from "react-datepicker";
+import React, { useState } from 'react';
+import DatePicker from 'react-datepicker';
 
-import "react-datepicker/dist/react-datepicker.css";
-import translateLang from "../config/locale";
+import 'react-datepicker/dist/react-datepicker.css';
+import translateLang from '../config/locale';
 
 function ReportFilterBar({
   startDate,
@@ -21,23 +21,23 @@ function ReportFilterBar({
         {!hideSearch && (
           <div className="flex gap-4 items-center">
             <label htmlFor="account" className="font-bold">
-              {translateLang("customer")}
+              {translateLang('customer')}
             </label>
             <input
               type="text"
               value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
+              onChange={e => setSearchText(e.target.value)}
               id="account"
-              placeholder={translateLang("account_or_nickname")}
+              placeholder={translateLang('account_or_nickname')}
               className="border-2 rounded px-2 py-1"
             />
           </div>
         )}
         <div className="flex items-center gap-4">
-          <div className="font-bold">{translateLang("period")}: </div>
+          <div className="font-bold">{translateLang('period')}: </div>
           <DatePicker
             selected={startDate}
-            onChange={(date) => setStartDate(date)}
+            onChange={date => setStartDate(date)}
             showTimeSelect
             dateFormat="Pp"
             className="border-2 rounded px-2 py-1"
@@ -45,7 +45,7 @@ function ReportFilterBar({
           <div>~</div>
           <DatePicker
             selected={endDate}
-            onChange={(date) => setEndDate(date)}
+            onChange={date => setEndDate(date)}
             showTimeSelect
             dateFormat="Pp"
             className="border-2 rounded px-2 py-1"
@@ -53,33 +53,21 @@ function ReportFilterBar({
         </div>
 
         <button className="btn btn-primary" onClick={searchHandler}>
-          {translateLang("search")}
+          {translateLang('search')}
         </button>
       </div>
       <div className="actions flex w-full justify-start gap-4 py-2">
-        <div
-          className="btn btn-primary w-fit px-4"
-          onClick={() => changeDate("month")}
-        >
-          {translateLang("this_month")}
+        <div className="btn btn-primary w-fit px-4" onClick={() => changeDate('month')}>
+          {translateLang('this_month')}
         </div>
-        <div
-          className="btn btn-primary w-fit px-4"
-          onClick={() => changeDate("week")}
-        >
-          {translateLang("this_week")}
+        <div className="btn btn-primary w-fit px-4" onClick={() => changeDate('week')}>
+          {translateLang('this_week')}
         </div>
-        <div
-          className="btn btn-primary w-fit px-4"
-          onClick={() => changeDate("yesterday")}
-        >
-          {translateLang("yesterday")}
+        <div className="btn btn-primary w-fit px-4" onClick={() => changeDate('yesterday')}>
+          {translateLang('yesterday')}
         </div>
-        <div
-          className="btn btn-primary w-fit px-4"
-          onClick={() => changeDate("today")}
-        >
-          {translateLang("today")}
+        <div className="btn btn-primary w-fit px-4" onClick={() => changeDate('today')}>
+          {translateLang('today')}
         </div>
       </div>
     </>

@@ -1,29 +1,26 @@
-import { useEffect, useState } from "react";
-import { Icon } from "@iconify/react";
-import translateLang from "../../config/locale";
-import { useSelector, useDispatch } from "react-redux";
-import JSONInput from "react-json-ide";
-import locale from "react-json-ide/locale/en";
-import {
-  getGamesList,
-  updateGames,
-} from "../../store/games-list/games-list-action";
-import { gameActions } from "../../store/games-list/games-list-slice";
-import ToggleSwitch from "../../utils/ToggleSwitch";
+import { useEffect, useState } from 'react';
+import { Icon } from '@iconify/react';
+import translateLang from '../../config/locale';
+import { useSelector, useDispatch } from 'react-redux';
+import JSONInput from 'react-json-ide';
+import locale from 'react-json-ide/locale/en';
+import { getGamesList, updateGames } from '../../store/games-list/games-list-action';
+import { gameActions } from '../../store/games-list/games-list-slice';
+import ToggleSwitch from '../../utils/ToggleSwitch';
 
 function UpdateGame({ open, toggleModal, game }) {
   const dispatch = useDispatch();
-  const { updateStatus, saveLoading } = useSelector((state) => state.gameList);
+  const { updateStatus, saveLoading } = useSelector(state => state.gameList);
 
   const [body, setBody] = useState({
     _id: null,
-    name: game.name || "",
-    description: game.description || "",
-    multiplierWeightsJSON: game?.multiplierWeightsJSON || "{}",
-    developmentStatus: game.developmentStatus || "development",
+    name: game.name || '',
+    description: game.description || '',
+    multiplierWeightsJSON: game?.multiplierWeightsJSON || '{}',
+    developmentStatus: game.developmentStatus || 'development',
     isHot: game.isHot || false,
     order: game.order,
-    slug: game.slug || "",
+    slug: game.slug || '',
   });
   useEffect(() => {
     if (game) {
@@ -43,25 +40,25 @@ function UpdateGame({ open, toggleModal, game }) {
   useEffect(() => {
     if (updateStatus) {
       dispatch(gameActions.updateSaveStatus(false));
-      toggleModal("updateGame", false);
+      toggleModal('updateGame', false);
       dispatch(getGamesList());
     }
   }, [updateStatus]);
-  const onChangeHandler = (e) => {
-    setBody((body) => {
+  const onChangeHandler = e => {
+    setBody(body => {
       return {
         ...body,
         [e.target.name]: e.target.value,
       };
     });
   };
-  const updateGameHandler = (e) => {
+  const updateGameHandler = e => {
     e.preventDefault();
 
     dispatch(
       updateGames(game._id, {
         ...body,
-      })
+      }),
     );
   };
   return (
@@ -75,7 +72,7 @@ function UpdateGame({ open, toggleModal, game }) {
               <Icon
                 icon="mdi:close"
                 className="text-3xl text-red-500 cursor-pointer hover:bg-red-500 hover:text-white hover:rounded-md p-1"
-                onClick={() => toggleModal("updateGame", false)}
+                onClick={() => toggleModal('updateGame', false)}
               />
             </div>
             <div className="card-body py-2">
@@ -140,7 +137,7 @@ function UpdateGame({ open, toggleModal, game }) {
                   </label>
                   <ToggleSwitch
                     toggle={() =>
-                      setBody((prev) => {
+                      setBody(prev => {
                         return {
                           ...prev,
                           isHot: !prev.isHot,
@@ -159,7 +156,7 @@ function UpdateGame({ open, toggleModal, game }) {
                   <ToggleSwitch
                     changeBackground={true}
                     toggle={() =>
-                      setBody((prev) => {
+                      setBody(prev => {
                         return {
                           ...prev,
                           newGame: !prev.newGame,
@@ -187,20 +184,17 @@ function UpdateGame({ open, toggleModal, game }) {
                   </label>
                   <JSONInput
                     id="a_unique_id"
-                    onChange={(val) => {
+                    onChange={val => {
                       console.log(val);
                       if (!val.error)
                         onChangeHandler({
                           target: {
-                            name: "multiplierWeightsJSON",
+                            name: 'multiplierWeightsJSON',
                             value: JSON.parse(val.json),
                           },
                         });
                     }}
-                    placeholder={
-                      body.multiplierWeightsJSON !== undefined &&
-                      body.multiplierWeightsJSON
-                    }
+                    placeholder={body.multiplierWeightsJSON !== undefined && body.multiplierWeightsJSON}
                     locale={locale}
                     waitAfterKeyPress={500}
                   />
@@ -213,17 +207,15 @@ function UpdateGame({ open, toggleModal, game }) {
                 className="btn btn-primary flex items-center justify-center gap-2"
                 onClick={updateGameHandler}
               >
-                {saveLoading && (
-                  <Icon icon="gg:spinner" className="text-xl animate-spin" />
-                )}
+                {saveLoading && <Icon icon="gg:spinner" className="text-xl animate-spin" />}
                 Update Game
               </button>
               <button
                 type="submit"
                 className="btn bg-gray-500 text-white "
-                onClick={() => toggleModal("updateGame", false)}
+                onClick={() => toggleModal('updateGame', false)}
               >
-                {translateLang("close")}
+                {translateLang('close')}
               </button>
             </div>
           </div>

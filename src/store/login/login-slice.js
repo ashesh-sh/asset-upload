@@ -1,19 +1,19 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const loginSlice = createSlice({
-  name: "login",
+  name: 'login',
   initialState: {
     captcha: null,
     errors: [],
-    isAuthenticated: localStorage.getItem("token") ? true : false,
-    token: localStorage.getItem("token"),
+    isAuthenticated: localStorage.getItem('token') ? true : false,
+    token: localStorage.getItem('token'),
   },
   reducers: {
     updateCaptcha: (state, action) => {
       state.captcha = action.payload;
     },
     updateLoginData: (state, action) => {
-      localStorage.setItem("token", action.payload);
+      localStorage.setItem('token', action.payload);
       state.isAuthenticated = true;
       state.token = action.payload;
       state.errors = [];
@@ -23,7 +23,7 @@ const loginSlice = createSlice({
       state.errors = action.payload;
     },
     logOut: (state, action) => {
-      localStorage.removeItem("token");
+      localStorage.removeItem('token');
       state.isAuthenticated = false;
       state.token = null;
     },

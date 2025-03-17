@@ -1,6 +1,6 @@
-import React from "react";
-import translateLang from "../config/locale";
-import { Icon } from "@iconify/react";
+import React from 'react';
+import translateLang from '../config/locale';
+import { Icon } from '@iconify/react';
 function GameReportsComp({ data, isLoading, startDate, endDate }) {
   console.log(data);
   return (
@@ -8,13 +8,13 @@ function GameReportsComp({ data, isLoading, startDate, endDate }) {
       <table className="user-table table-auto w-full border-collapse border mt-5 text-left">
         <thead>
           <tr className="text-center">
-            <th>{translateLang("start_date")}</th>
-            <th>{translateLang("end_date")}</th>
+            <th>{translateLang('start_date')}</th>
+            <th>{translateLang('end_date')}</th>
             <th>Game</th>
             <th>Total Spent</th>
             <th>Total Won</th>
             <th>Total Income</th>
-            <th>{translateLang("holding")}</th>
+            <th>{translateLang('holding')}</th>
           </tr>
         </thead>
         <tbody>

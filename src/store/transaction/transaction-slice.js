@@ -1,7 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const transactionSlice = createSlice({
-  name: "transaction",
+  name: 'transaction',
   initialState: {
     transactions: [],
     isLoading: false,

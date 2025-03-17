@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import translateLang from "../config/locale";
-import { useLocation } from "react-router-dom";
-import { useSelector } from "react-redux";
-import CreateGame from "./Modals/CreateGameModal";
+import React, { useState } from 'react';
+import translateLang from '../config/locale';
+import { useLocation } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import CreateGame from './Modals/CreateGameModal';
 
 function SearchBar({ selectedUser, searchText, setSearchText, searchHandler, placeHolder }) {
   const [modal, setModal] = useState({
@@ -10,13 +10,13 @@ function SearchBar({ selectedUser, searchText, setSearchText, searchHandler, pla
     createUser: false,
     createGame: false,
   });
-  const { adminDetails } = useSelector((state) => state.admin);
+  const { adminDetails } = useSelector(state => state.admin);
   const location = useLocation();
-  const hideCreate = location.pathname === "/server-logs";
-  placeHolder = placeHolder || "Game ID or Name";
+  const hideCreate = location.pathname === '/server-logs';
+  placeHolder = placeHolder || 'Game ID or Name';
   const toggleModalHandler = (key, value) => {
     // if (!selectedUser && key !== "createAdmin" && key !== "createUser") return;
-    setModal((body) => {
+    setModal(body => {
       return {
         ...body,
         [key]: value,

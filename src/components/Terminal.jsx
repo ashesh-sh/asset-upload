@@ -1,7 +1,7 @@
-import React, { useState } from "react";
-import { useRef } from "react";
-import { useEffect } from "react";
-import { useSelector } from "react-redux";
+import React, { useState } from 'react';
+import { useRef } from 'react';
+import { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 
 function Terminal({
   inputRef,
@@ -17,44 +17,44 @@ function Terminal({
   isMinimized,
   minimizeHandler,
 }) {
-  const { adminDetails } = useSelector((state) => state.admin);
+  const { adminDetails } = useSelector(state => state.admin);
 
-  let plat = "";
-  const environment = localStorage.getItem("env");
+  let plat = '';
+  const environment = localStorage.getItem('env');
   switch (environment) {
-    case "s7-dev":
-      plat = "Super7 Dev";
+    case 's7-dev':
+      plat = 'Super7 Dev';
       break;
-    case "s7-prod":
-      plat = "Super7 Production";
+    case 's7-prod':
+      plat = 'Super7 Production';
       break;
-    case "ss-dev":
-      plat = "Sweepstake Dev";
+    case 'ss-dev':
+      plat = 'Sweepstake Dev';
       break;
-    case "ss-prod":
-      plat = "Sweepstake Production";
+    case 'ss-prod':
+      plat = 'Sweepstake Production';
       break;
 
     default:
-      plat = "Super 7 Dev";
+      plat = 'Super 7 Dev';
       break;
   }
 
   useEffect(() => {
     if (open) {
       setTimeout(() => {
-        setInputValue("");
+        setInputValue('');
       }, 0);
       inputRef.current.focus();
     }
     return () => {
-      setInputValue("");
+      setInputValue('');
     };
   }, [open]);
 
   const onInput = () => {
-    setTerminalInputs((inp) => [...inp, inputValue]);
-    setTerminalOutputs((outp) => {
+    setTerminalInputs(inp => [...inp, inputValue]);
+    setTerminalOutputs(outp => {
       return [
         ...outp,
         <label className="text-md">
@@ -63,7 +63,7 @@ function Terminal({
       ];
     });
     onSubmit(inputValue);
-    setInputValue("");
+    setInputValue('');
   };
   //sudesh trying to scroll to bottom of terminal
   const outputRef = useRef(null);
@@ -78,7 +78,7 @@ function Terminal({
   return (
     <div
       className={`flex flex-col gap-2 w-full p-3 h-fit bg-slate-900 rounded-lg ${
-        isMinimized ? "shadow-inner shadow-slate-100/50" : ""
+        isMinimized ? 'shadow-inner shadow-slate-100/50' : ''
       }`}
     >
       <div className="flex items-center">
@@ -86,14 +86,12 @@ function Terminal({
           <div className="dot dot-red" onClick={toggleModal}></div>
           <div className="dot dot-green" onClick={minimizeHandler}></div>
         </div>
-        <div className="text-center w-full text-lg font-black text-white">
-          Terminal
-        </div>
+        <div className="text-center w-full text-lg font-black text-white">Terminal</div>
       </div>
 
       <div
         className={`flex flex-col ${
-          isMinimized ? "h-0" : "h-[600px]"
+          isMinimized ? 'h-0' : 'h-[600px]'
         } overflow-y-auto  transition-all duration-200 ease-in`}
         id="output"
         ref={outputRef}
@@ -106,7 +104,7 @@ function Terminal({
           );
         })}
         <form
-          onSubmit={(e) => {
+          onSubmit={e => {
             e.preventDefault();
             onInput();
           }}
@@ -121,16 +119,13 @@ function Terminal({
               type="text"
               id="command"
               value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
+              onChange={e => setInputValue(e.target.value)}
               className="border-none grow bg-transparent outline-none text-md text-primary-400 command"
               onKeyDown={historyKeyHandler}
             />
           </div>
         </form>
-        <div
-          onClick={() => inputRef.current.focus()}
-          className="grow w-full  pb-10"
-        ></div>
+        <div onClick={() => inputRef.current.focus()} className="grow w-full  pb-10"></div>
       </div>
     </div>
   );

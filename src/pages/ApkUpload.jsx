@@ -97,7 +97,7 @@ const ApkFileUploader = () => {
         throw new Error(`Server responded with status: ${response.status}`);
       }
     } catch (err) {
-      console.log(err)
+      console.log(err);
       setUploadError(`Upload failed for ${fileObj.file.name}: ${err.response.data.errors.join('\n')}`);
       setFiles(prevFiles => prevFiles.map(f => (f.file === fileObj.file ? { ...f, isLoading: false } : f)));
 

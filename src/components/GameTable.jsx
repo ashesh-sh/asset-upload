@@ -1,15 +1,15 @@
-import React from "react";
-import translateLang from "../config/locale";
-import { useDispatch, useSelector } from "react-redux";
-import { Icon } from "@iconify/react";
-import UpdateGame from "./Modals/UpdateGameModal";
-import { useState } from "react";
-import { toast } from "react-toastify";
-import ToggleSwitch from "../utils/ToggleSwitch";
-import { toggleGameStatus } from "../store/games-list/games-list-action";
+import React from 'react';
+import translateLang from '../config/locale';
+import { useDispatch, useSelector } from 'react-redux';
+import { Icon } from '@iconify/react';
+import UpdateGame from './Modals/UpdateGameModal';
+import { useState } from 'react';
+import { toast } from 'react-toastify';
+import ToggleSwitch from '../utils/ToggleSwitch';
+import { toggleGameStatus } from '../store/games-list/games-list-action';
 
 function GameTable() {
-  const { gameList, isLoading } = useSelector((state) => state.gameList);
+  const { gameList, isLoading } = useSelector(state => state.gameList);
   const [modal, setModal] = useState({
     updateGame: false,
     disableGame: false,
@@ -20,13 +20,13 @@ function GameTable() {
       toggleGameStatus({
         id,
         status,
-      })
+      }),
     );
   };
   const [selectedGame, setSelectedGame] = useState({});
   const toggleModalHandler = (key, value) => {
     // if (!selectedUser && key !== "createAdmin" && key !== "createUser") return;
-    setModal((body) => {
+    setModal(body => {
       return {
         ...body,
         [key]: value,
@@ -36,11 +36,7 @@ function GameTable() {
 
   return (
     <>
-      <UpdateGame
-        open={modal.updateGame}
-        game={selectedGame}
-        toggleModal={toggleModalHandler}
-      />
+      <UpdateGame open={modal.updateGame} game={selectedGame} toggleModal={toggleModalHandler} />
       <div className="main flex flex-col gap-7 w-full">
         <div className="border-2 rounded-md shadow-md p-5">
           <div className="t-table h-fit my-2">
@@ -61,17 +57,14 @@ function GameTable() {
                 {isLoading && (
                   <tr>
                     <td colSpan={8} align="center">
-                      <Icon
-                        icon="gg:spinner"
-                        className="animate-spin text-4xl"
-                      />
+                      <Icon icon="gg:spinner" className="animate-spin text-4xl" />
                     </td>
                   </tr>
                 )}
                 {!isLoading && gameList.length < 1 ? (
                   <tr>
                     <td colSpan={8} align="center">
-                      {translateLang("no_record_found")}
+                      {translateLang('no_record_found')}
                     </td>
                   </tr>
                 ) : (
@@ -99,11 +92,9 @@ function GameTable() {
                               icon="mingcute:copy-fill"
                               className="ml-2 text-2xl text-primary-500 cursor-pointer"
                               onClick={() => {
-                                navigator.clipboard
-                                  .writeText(game._id)
-                                  .then(() => {
-                                    toast.success(`${game.name} ID copied`);
-                                  });
+                                navigator.clipboard.writeText(game._id).then(() => {
+                                  toast.success(`${game.name} ID copied`);
+                                });
                               }}
                             />
                           </div>
@@ -117,9 +108,7 @@ function GameTable() {
                             <ToggleSwitch
                               mode={game.status}
                               changeBackground={true}
-                              toggle={() =>
-                                toggleHandler(game._id, !game.status)
-                              }
+                              toggle={() => toggleHandler(game._id, !game.status)}
                             />
                           </div>
                         </td>
@@ -128,7 +117,7 @@ function GameTable() {
                             <button
                               onClick={() => {
                                 setSelectedGame(game);
-                                toggleModalHandler("updateGame", true);
+                                toggleModalHandler('updateGame', true);
                               }}
                               className="btn bg-primary-600 text-white"
                             >

@@ -1,47 +1,47 @@
-import React from "react";
-import { Icon } from "@iconify/react";
-import translateLang from "../config/locale";
-import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
-import hrLogo from "../assets/images/hr_logo.webp";
+import React from 'react';
+import { Icon } from '@iconify/react';
+import translateLang from '../config/locale';
+import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import hrLogo from '../assets/images/hr_logo.webp';
 
 function Navbar({ toggleDarkMode }) {
-  const { adminDetails } = useSelector((state) => state.admin);
-  let logo = "";
-  let platform = "Super7 (Dev)";
-  const environment = localStorage.getItem("env");
+  const { adminDetails } = useSelector(state => state.admin);
+  let logo = '';
+  let platform = 'Super7 (Dev)';
+  const environment = localStorage.getItem('env');
   switch (environment) {
-    case "hrDev":
-      platform = "HeistRoom (Dev)";
+    case 'hrDev':
+      platform = 'HeistRoom (Dev)';
       logo = hrLogo;
       break;
-    case "hrProd":
-      platform = "HeistRoom (Prod)";
+    case 'hrProd':
+      platform = 'HeistRoom (Prod)';
       logo = hrLogo;
       break;
-    case "ss-dev":
-      platform = "Sweepstake (Dev)";
+    case 'ss-dev':
+      platform = 'Sweepstake (Dev)';
       logo = '';
       break;
-    case "ss-staging":
-      platform = "Sweepstake (Dev)";
+    case 'ss-staging':
+      platform = 'Sweepstake (Dev)';
       logo = '';
       break;
-    case "ss-prod":
-      platform = "Sweepstake (Prod)";
+    case 'ss-prod':
+      platform = 'Sweepstake (Prod)';
       logo = '';
       break;
-    case "cw-dev":
-      platform = "Casino World (Dev)";
+    case 'cw-dev':
+      platform = 'Casino World (Dev)';
       logo = '';
       break;
-    case "cw-prod":
-      platform = "Casino World (Prod)";
+    case 'cw-prod':
+      platform = 'Casino World (Prod)';
       logo = '';
       break;
   }
-  const languageChangeHandler = (e) => {
-    localStorage.setItem("language", e.target.value);
+  const languageChangeHandler = e => {
+    localStorage.setItem('language', e.target.value);
 
     window.location.reload();
   };
@@ -60,7 +60,7 @@ function Navbar({ toggleDarkMode }) {
             <select
               name="lang"
               id="lang"
-              value={localStorage.getItem("language") ?? "en"}
+              value={localStorage.getItem('language') ?? 'en'}
               className="form-select rounded-xl"
               onChange={languageChangeHandler}
             >
@@ -85,15 +85,12 @@ function Navbar({ toggleDarkMode }) {
 
           <div className="btn bg-secondary-500 text-white font-bold">
             <span>
-              {translateLang("balance")}: {adminDetails?.balance}
+              {translateLang('balance')}: {adminDetails?.balance}
             </span>
           </div>
 
           <div className="profile flex items-center gap-4">
-            <Icon
-              icon="mdi:user-circle"
-              className="text-5xl text-primary-600"
-            />
+            <Icon icon="mdi:user-circle" className="text-5xl text-primary-600" />
 
             <div className="dark:text-white">
               <h1 className="text-xl font-bold">{adminDetails?.username}</h1>

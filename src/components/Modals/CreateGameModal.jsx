@@ -1,47 +1,44 @@
-import { useEffect, useState } from "react";
-import { Icon } from "@iconify/react";
-import translateLang from "../../config/locale";
-import { useSelector, useDispatch } from "react-redux";
+import { useEffect, useState } from 'react';
+import { Icon } from '@iconify/react';
+import translateLang from '../../config/locale';
+import { useSelector, useDispatch } from 'react-redux';
 
-import JSONInput from "react-json-ide";
-import locale from "react-json-ide/locale/en";
-import {
-  createGames,
-  getGamesList,
-} from "../../store/games-list/games-list-action";
-import { gameActions } from "../../store/games-list/games-list-slice";
+import JSONInput from 'react-json-ide';
+import locale from 'react-json-ide/locale/en';
+import { createGames, getGamesList } from '../../store/games-list/games-list-action';
+import { gameActions } from '../../store/games-list/games-list-slice';
 
 function CreateGame({ open, toggleModal }) {
   const dispatch = useDispatch();
-  const { updateStatus, saveLoading } = useSelector((state) => state.gameList);
+  const { updateStatus, saveLoading } = useSelector(state => state.gameList);
   useEffect(() => {
     if (updateStatus) {
       dispatch(gameActions.updateSaveStatus(false));
-      toggleModal("createGame", false);
+      toggleModal('createGame', false);
       dispatch(getGamesList());
     }
   }, [updateStatus]);
   const [body, setBody] = useState({
-    name: "",
-    description: "",
-    slug: "",
+    name: '',
+    description: '',
+    slug: '',
   });
 
-  const onChangeHandler = (e) => {
-    setBody((body) => {
+  const onChangeHandler = e => {
+    setBody(body => {
       return {
         ...body,
         [e.target.name]: e.target.value,
       };
     });
   };
-  const createGameHandler = (e) => {
+  const createGameHandler = e => {
     e.preventDefault();
 
     dispatch(
       createGames({
         ...body,
-      })
+      }),
     );
   };
   return (
@@ -55,7 +52,7 @@ function CreateGame({ open, toggleModal }) {
               <Icon
                 icon="mdi:close"
                 className="text-3xl text-red-500 cursor-pointer hover:bg-red-500 hover:text-white hover:rounded-md p-1"
-                onClick={() => toggleModal("createGame", false)}
+                onClick={() => toggleModal('createGame', false)}
               />
             </div>
             <div className="card-body py-2">
@@ -111,17 +108,15 @@ function CreateGame({ open, toggleModal }) {
                 className="btn btn-primary flex items-center justify-center gap-2"
                 onClick={createGameHandler}
               >
-                {saveLoading && (
-                  <Icon icon="gg:spinner" className="text-xl animate-spin" />
-                )}
+                {saveLoading && <Icon icon="gg:spinner" className="text-xl animate-spin" />}
                 Create Game
               </button>
               <button
                 type="submit"
                 className="btn bg-gray-500 text-white "
-                onClick={() => toggleModal("createGame", false)}
+                onClick={() => toggleModal('createGame', false)}
               >
-                {translateLang("close")}
+                {translateLang('close')}
               </button>
             </div>
           </div>

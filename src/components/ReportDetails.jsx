@@ -1,20 +1,20 @@
-import React from "react";
-import translateLang from "../config/locale";
-import { Icon } from "@iconify/react";
+import React from 'react';
+import translateLang from '../config/locale';
+import { Icon } from '@iconify/react';
 function ReportDetails({ data, isLoading }) {
   return (
     <div>
       <table className="user-table table-auto w-full border-collapse border mt-5 text-left">
         <thead>
           <tr className="text-center">
-            <th>{translateLang("start_date")}</th>
-            <th>{translateLang("end_date")}</th>
-            <th>{translateLang("username")}</th>
-            <th>{translateLang("level")}</th>
-            <th>{translateLang("total_recharged")}</th>
-            <th>{translateLang("total_redeemed")}</th>
-            <th>{translateLang("total_income")}</th>
-            <th>{translateLang("holding")}</th>
+            <th>{translateLang('start_date')}</th>
+            <th>{translateLang('end_date')}</th>
+            <th>{translateLang('username')}</th>
+            <th>{translateLang('level')}</th>
+            <th>{translateLang('total_recharged')}</th>
+            <th>{translateLang('total_redeemed')}</th>
+            <th>{translateLang('total_income')}</th>
+            <th>{translateLang('holding')}</th>
           </tr>
         </thead>
         <tbody>
