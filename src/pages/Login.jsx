@@ -5,10 +5,13 @@ import { getCaptcha, login } from '../store/login/login-actions';
 import { useNavigate } from 'react-router-dom';
 import translateLang from '../config/locale';
 import ChooseProductModal from '../components/Modals/ChooseProductModal';
+import ReCAPTCHA from 'react-google-recaptcha';
 
 function Login() {
   const dispatch = useDispatch();
   const [modalOpen, setModalOpen] = useState(true);
+  const [captchaError, setCaptchaError] = useState('');
+
   useEffect(() => {
     dispatch(getCaptcha());
   }, []);
@@ -26,6 +29,18 @@ function Login() {
   }, [isAuthenticated]);
   const loginHandler = e => {
     e.preventDefault();
+
+    // Validate captcha before submitting
+    if (!body.code || body.code.trim() === '') {
+      setCaptchaError('Captcha is required');
+      return;
+    } else if (body.code !== captchaText) {
+      setCaptchaError('Invalid captcha');
+      return;
+    }
+
+    // Clear any previous error when submitting
+    setCaptchaError('');
     dispatch(login(body));
   };
   const onChangeHandler = e => {
@@ -59,6 +74,7 @@ function Login() {
       plat = 'Heist Room Dev';
       break;
   }
+
   return (
     <>
       <div className="main flex flex-col gap-5 items-center justify-center w-full h-full bg-black opacity-70">
@@ -102,23 +118,31 @@ function Login() {
                 className="py-2 px-2 rounded-md rounded-l-none bg-none border border-cyan-600 border-l-0 w-full"
               />
             </label>
-            <div className="flex ">
-              <label htmlFor="captcha" className="input-group flex items-stretch relative w-2/3">
-                <span className="flex items-center bg-cyan-600 border border-r-0 px-2 rounded-md rounded-r-none">
-                  <Icon icon="material-symbols:security" className="text-2xl text-white" />
-                </span>
+            <div className="flex flex-col">
+              {captchaError && <div className="text-red-500 text-sm mb-1">{captchaError}</div>}
+              <div className="flex">
+                <label htmlFor="captcha" className="input-group flex items-stretch relative w-2/3">
+                  <span className="flex items-center bg-cyan-600 border border-r-0 px-2 rounded-md rounded-r-none">
+                    <Icon icon="material-symbols:security" className="text-2xl text-white" />
+                  </span>
 
-                <input
-                  type="text"
-                  id="captcha"
-                  name="code"
-                  onChange={onChangeHandler}
-                  value={body.code}
-                  placeholder={translateLang('enter_captcha_code')}
-                  className="py-2 px-2 rounded-md rounded-l-none bg-none border border-cyan-600 border-l-0 w-full"
+                  <input
+                    type="text"
+                    id="captcha"
+                    name="code"
+                    onChange={onChangeHandler}
+                    value={body.code}
+                    placeholder={translateLang('enter_captcha_code')}
+                    className={`py-2 px-2 rounded-md rounded-l-none bg-none border border-cyan-600 border-l-0 w-full ${captchaError ? 'border-red-500' : ''}`}
+                  />
+                </label>
+                <span className="svg-captcha inline-flex" dangerouslySetInnerHTML={{ __html: captcha }}></span>
+                <ReCAPTCHA
+                  sitekey="6LcUAfgqAAAAAN9-zm54lbcnQmwv5k0jGlrILW-6"
+                  // onChange={onChange}
                 />
-              </label>
-              <span className="svg-captcha inline-flex" dangerouslySetInnerHTML={{ __html: captcha }}></span>
+                ,
+              </div>
             </div>
 
             <input type="submit" className="btn btn-primary py-2" value={translateLang('login')} />

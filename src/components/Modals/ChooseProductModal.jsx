@@ -59,7 +59,7 @@ function ChooseProductModal({ open, platformCheckHandler }) {
                   <div className="block">
                     <div className="w-full text-lg font-semibold">HeistRoom (DEV)</div>
                   </div>
-                  {platform === 'hr-dev' && <Icon icon="mdi:tick" className="text-3xl" />}
+                  {platform === 'hrDev' && <Icon icon="mdi:tick" className="text-3xl" />}
                 </label>
               </li>
             </ul>
