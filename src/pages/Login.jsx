@@ -5,7 +5,6 @@ import { getCaptcha, login } from '../store/login/login-actions';
 import { useNavigate } from 'react-router-dom';
 import translateLang from '../config/locale';
 import ChooseProductModal from '../components/Modals/ChooseProductModal';
-import ReCAPTCHA from 'react-google-recaptcha';
 
 function Login() {
   const dispatch = useDispatch();
@@ -137,11 +136,6 @@ function Login() {
                   />
                 </label>
                 <span className="svg-captcha inline-flex" dangerouslySetInnerHTML={{ __html: captcha }}></span>
-                <ReCAPTCHA
-                  sitekey="6LcUAfgqAAAAAN9-zm54lbcnQmwv5k0jGlrILW-6"
-                  // onChange={onChange}
-                />
-                ,
               </div>
             </div>
 
